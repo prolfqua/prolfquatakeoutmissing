@@ -7,10 +7,9 @@
 An R6 class generator.
 }
 \description{
-Encapsulates the pipeline: \code{\link[prolfqua]{strategy_lm}} ->
-\code{\link[prolfqua]{build_model}} -> \code{\link[prolfqua]{Contrasts}} ->
-\code{\link[prolfqua]{ContrastsModerated}} -> merge with
-\code{\link{ContrastsMissing}}.
+Fits prolfqua's \code{lm} facade
+(\code{\link[prolfqua]{build_contrast_analysis}} with \code{method = "lm"}) and merges its
+moderated contrasts with \code{\link{ContrastsMissing}}.
 
 Proteins without a fitted model get their contrasts filled in from the
 group-mean imputation method (\code{\link{ContrastsMissing}}).
@@ -18,7 +17,7 @@ Registered as \code{method = "lm_missing"} for
 \code{\link[prolfqua]{build_contrast_analysis}} when the package is loaded.
 }
 \examples{
-istar <- prolfqua::sim_lfq_data_protein_config(n_proteins = 30)
+istar <- prolfqua::sim_lfq_data(n_proteins = 30)
 lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
 lfqdata$rename_response("transformedIntensity")
 contrasts <- c("A_vs_Ctrl" = "group_A - group_Ctrl")

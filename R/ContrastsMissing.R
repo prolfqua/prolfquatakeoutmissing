@@ -9,14 +9,14 @@
 #' variance of all observations of all groups.
 #'
 #' This is a group-mean substitution, not a per-protein model fit. prolfqua
-#' offers \code{\link[prolfqua]{build_model_impute}} and the \code{lm_impute}
-#' facade, which refit failed proteins with LOD-imputed values.
+#' offers the \code{lm_impute} facade of \code{\link[prolfqua]{build_contrast_analysis}}, which refits
+#' failed proteins with LOD-imputed values.
 #'
 #' @seealso \code{\link{MissingHelpersContrasts}}, \code{\link{ContrastsLMMissingFacade}}
 #' @return An R6 class generator.
 #' @export
 #' @examples
-#' istar <- prolfqua::sim_lfq_data_protein_config(n_proteins = 120, weight_missing = .4)
+#' istar <- prolfqua::sim_lfq_data(n_proteins = 120, weight_missing = .4)
 #' lProt <- prolfqua::LFQData$new(istar$data, istar$config)
 #' lProt$rename_response("transformedIntensity")
 #'
@@ -30,7 +30,7 @@
 #' csi$column_description()
 #' p <- csi$get_Plotter()$volcano()
 #'
-#' dd <- prolfqua::sim_lfq_data_2factor_config(n_proteins = 100, weight_missing = 0.1)
+#' dd <- prolfqua::sim_lfq_data(design = "two_factor", n_proteins = 100, weight_missing = 0.1)
 #' Contrasts <- c("c1" = "TreatmentA - TreatmentB",
 #'                "C2" = "BackgroundX- BackgroundZ",
 #'                "c3" = "`TreatmentA:BackgroundX` - `TreatmentA:BackgroundZ`",

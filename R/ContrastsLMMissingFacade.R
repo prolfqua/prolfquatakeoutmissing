@@ -1,9 +1,8 @@
 #' LM + group-mean imputation contrast analysis facade
 #'
-#' Encapsulates the pipeline: \code{\link[prolfqua]{strategy_lm}} ->
-#' \code{\link[prolfqua]{build_model}} -> \code{\link[prolfqua]{Contrasts}} ->
-#' \code{\link[prolfqua]{ContrastsModerated}} -> merge with
-#' \code{\link{ContrastsMissing}}.
+#' Fits prolfqua's \code{lm} facade
+#' (\code{\link[prolfqua]{build_contrast_analysis}} with \code{method = "lm"}) and merges its
+#' moderated contrasts with \code{\link{ContrastsMissing}}.
 #'
 #' Proteins without a fitted model get their contrasts filled in from the
 #' group-mean imputation method (\code{\link{ContrastsMissing}}).
@@ -13,7 +12,7 @@
 #' @return An R6 class generator.
 #' @export
 #' @examples
-#' istar <- prolfqua::sim_lfq_data_protein_config(n_proteins = 30)
+#' istar <- prolfqua::sim_lfq_data(n_proteins = 30)
 #' lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
 #' lfqdata$rename_response("transformedIntensity")
 #' contrasts <- c("A_vs_Ctrl" = "group_A - group_Ctrl")
@@ -38,12 +37,11 @@ ContrastsLMMissingFacade <- R6::R6Class(
       contrasts,
       weights = c(lfqdata$nr_children_col(), lfqdata$get_config()$identification_confidence)
     ) {
-      full_formula <- private$.setup(lfqdata, contrasts, "lm_missing", modelstr)
-      strat <- prolfqua::strategy_lm(full_formula, weights = weights)
-      self$model <- prolfqua::build_model(lfqdata, strat)
-      base_contrast <- prolfqua::ContrastsModerated$new(prolfqua::Contrasts$new(self$model, contrasts))
+      private$.setup(lfqdata, contrasts, "lm_missing", modelstr)
+      lm_fa <- prolfqua::build_contrast_analysis(lfqdata, modelstr, contrasts, method = "lm", weights = weights)
+      self$model <- lm_fa$model
       missing_contrast <- ContrastsMissing$new(lfqdata, contrasts = contrasts)
-      self$contrast <- prolfqua::merge_contrasts_results(base_contrast, missing_contrast)$merged
+      self$contrast <- prolfqua::merge_contrasts_results(lm_fa$contrast, missing_contrast)$merged
     },
     #' @description get \code{\link[prolfqua]{ContrastsPlotter}} built from the stamped
     #'   facade output (so modelName is the facade key, not the merged leg names)

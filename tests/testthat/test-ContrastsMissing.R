@@ -1,5 +1,5 @@
 make_protein_lfqdata <- function(Nprot = 30, weight_missing = 0.2, seed = 42) {
-  istar <- prolfqua::sim_lfq_data_protein_config(n_proteins = Nprot, weight_missing = weight_missing, seed = seed)
+  istar <- prolfqua::sim_lfq_data(n_proteins = Nprot, weight_missing = weight_missing, seed = seed)
   lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
   lfqdata$rename_response("transformedIntensity")
   lfqdata
@@ -9,7 +9,7 @@ CONTRASTS <- c("A_vs_Ctrl" = "group_A - group_Ctrl")
 MODELSTR <- "~ group_"
 
 test_that("MissingHelpersContrasts computes imputed contrasts", {
-  dd <- prolfqua::sim_lfq_data_protein_config(n_proteins = 100, weight_missing = 1)
+  dd <- prolfqua::sim_lfq_data(n_proteins = 100, weight_missing = 1)
   mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
   expect_true(is.numeric(mh$get_lod()))
   expect_true("meanAbundanceImp" %in% colnames(mh$impute_weighted_lod()))
@@ -35,15 +35,14 @@ test_that("ContrastsMissing", {
 })
 
 test_that("ContrastsMissing refuses non-aggregated data", {
-  istar <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 10, seed = 42)
+  istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 10, seed = 42)
   lpep <- prolfqua::LFQData$new(istar$data, istar$config)
   expect_error(ContrastsMissing$new(lpep, contrasts = CONTRASTS)$get_contrasts(), "aggregated")
 })
 
 test_that("ContrastsMissing merges with ContrastsLimma", {
   lProt <- make_protein_lfqdata(Nprot = 50, weight_missing = 0.3, seed = 1234)
-  mod <- prolfqua::build_model_limma(lProt, prolfqua::strategy_limma("transformedIntensity ~ group_"))
-  contr_limma <- prolfqua::ContrastsLimma$new(mod, CONTRASTS)
+  contr_limma <- prolfqua::build_contrast_analysis(lProt, MODELSTR, CONTRASTS, method = "limma")$contrast
   csi <- ContrastsMissing$new(lProt, contrasts = CONTRASTS)
 
   merged <- prolfqua::merge_contrasts_results(contr_limma, csi)
@@ -78,19 +77,19 @@ test_that("loading the package registers lm_missing for build_contrast_analysis"
 })
 
 test_that("ContrastsLMMissingFacade requires aggregated data", {
-  istar <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 10, seed = 42)
+  istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 10, seed = 42)
   lpep <- prolfqua::LFQData$new(istar$data, istar$config)
   expect_error(ContrastsLMMissingFacade$new(lpep, MODELSTR, CONTRASTS), "requires aggregated LFQData")
 })
 
 test_that("lm_missing leaves fewer proteins missing than lm", {
-  istar <- prolfqua::sim_lfq_data_peptide_config(n_proteins = 80, seed = 42)
+  istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 80, seed = 42)
   lfq_peptide <- prolfqua::LFQData$new(istar$data, istar$config)
-  lfq_peptide <- lfq_peptide$get_Transformer()$log2()$lfq
-  lfq_protein <- prolfqua::AggregateMedpolish$new(lfq_peptide, "protein")$aggregate()
+  lfq_peptide <- prolfqua::transform_lfqdata(lfq_peptide, "log2")
+  lfq_protein <- lfq_peptide$get_Aggregator("medpolish", prefix = "protein")$aggregate()
   contrasts2 <- c("A_vs_Ctrl" = "group_A - group_Ctrl", "B_vs_Ctrl" = "group_B - group_Ctrl")
 
-  fa_lm <- prolfqua::ContrastsLMFacade$new(lfq_protein, MODELSTR, contrasts2)
+  fa_lm <- prolfqua::build_contrast_analysis(lfq_protein, MODELSTR, contrasts2, method = "lm")
   fa_lm_missing <- ContrastsLMMissingFacade$new(lfq_protein, MODELSTR, contrasts2)
   expect_true(nrow(fa_lm_missing$get_missing()) <= nrow(fa_lm$get_missing()))
 
