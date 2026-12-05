@@ -16,7 +16,7 @@ BugReports: https://github.com/prolfqua/prolfquatakeoutmissing/issues
 Encoding: UTF-8
 Imports:
     dplyr,
-    prolfqua (>= 1.10.0),
+    prolfqua (>= 1.99.0),
     R6,
     rlang,
     stats,

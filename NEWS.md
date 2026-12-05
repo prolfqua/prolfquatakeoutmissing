@@ -1,6 +1,6 @@
 # prolfquatakeoutmissing 0.1.1
 
-* Requires prolfqua >= 1.10.0. `lm_missing` builds its linear model with `prolfqua::build_contrast_analysis(method = "lm")` instead of the strategy and contrast classes prolfqua no longer exports; results are unchanged.
+* Requires prolfqua >= 1.99.0. `lm_missing` builds its linear model with `prolfqua::build_contrast_analysis(method = "lm")` instead of the strategy and contrast classes prolfqua no longer exports; results are unchanged.
 * `lm_missing` weights by the child count times the identification confidence, like prolfqua 1.9.11's `lm` facade; with confidence 1 the results are unchanged.
 * `ContrastsLMMissingFacade$new()` (`method = "lm_missing"`) takes `weights` and no further arguments, like prolfqua's `lm` facade; an argument it does not take is an error instead of being passed to `prolfqua::strategy_lm()`.
 * Computes the contrasts of group means and the pooled variances with its own copies of `get_contrast()` and `poolvar()`, which prolfqua 1.9.5 deprecates.
