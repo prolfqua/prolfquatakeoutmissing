@@ -32,7 +32,7 @@ res <- csi$get_contrasts()
 stopifnot(nrow(res) == length(unique(istar$data$protein_Id)))
 stopifnot(sum(is.na(res$p.value)) == 0)
 csi$column_description()
-p <- csi$get_Plotter()$volcano()
+p <- csi$get_plotter()$volcano()
 
 dd <- prolfqua::sim_lfq_data(design = "two_factor", n_proteins = 100, weight_missing = 0.1)
 Contrasts <- c("c1" = "TreatmentA - TreatmentB",
@@ -54,7 +54,7 @@ res <- csi$get_contrasts()
 \section{Public fields}{
   \if{html}{\out{<div class="r6-fields">}}
   \describe{
-    \item{\code{subject_id}}{subject_id e.g. protein_ID column}
+    \item{\code{feature_id}}{feature columns, e.g. protein_Id}
 
     \item{\code{contrasts}}{array with contrasts (see example)}
 
@@ -76,7 +76,7 @@ res <- csi$get_contrasts()
     \item \href{#method-ContrastsMissing-initialize}{\code{ContrastsMissing$new()}}
     \item \href{#method-ContrastsMissing-get_contrast_sides}{\code{ContrastsMissing$get_contrast_sides()}}
     \item \href{#method-ContrastsMissing-get_contrasts}{\code{ContrastsMissing$get_contrasts()}}
-    \item \href{#method-ContrastsMissing-get_Plotter}{\code{ContrastsMissing$get_Plotter()}}
+    \item \href{#method-ContrastsMissing-get_plotter}{\code{ContrastsMissing$get_plotter()}}
     \item \href{#method-ContrastsMissing-clone}{\code{ContrastsMissing$clone()}}
   }
 }
@@ -86,6 +86,7 @@ res <- csi$get_contrasts()
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="contrast_summary_table"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table'><code>prolfqua::ContrastsInterface$contrast_summary_table()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="extra_artifacts"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-extra_artifacts'><code>prolfqua::ContrastsInterface$extra_artifacts()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="filter_significant"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant'><code>prolfqua::ContrastsInterface$filter_significant()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_Plotter"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter'><code>prolfqua::ContrastsInterface$get_Plotter()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_config"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_config'><code>prolfqua::ContrastsInterface$get_config()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_missing"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_missing'><code>prolfqua::ContrastsInterface$get_missing()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_ora"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_ora'><code>prolfqua::ContrastsInterface$get_ora()</code></a></span></li>
@@ -154,13 +155,13 @@ res <- csi$get_contrasts()
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ContrastsMissing-get_Plotter"></a>}}
-\if{latex}{\out{\hypertarget{method-ContrastsMissing-get_Plotter}{}}}
-\subsection{\code{ContrastsMissing$get_Plotter()}}{
+\if{html}{\out{<a id="method-ContrastsMissing-get_plotter"></a>}}
+\if{latex}{\out{\hypertarget{method-ContrastsMissing-get_plotter}{}}}
+\subsection{\code{ContrastsMissing$get_plotter()}}{
   get ContrastsPlotter
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ContrastsMissing$get_Plotter()}
+    \preformatted{ContrastsMissing$get_plotter()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{

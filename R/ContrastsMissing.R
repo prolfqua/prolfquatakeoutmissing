@@ -28,7 +28,7 @@
 #' stopifnot(nrow(res) == length(unique(istar$data$protein_Id)))
 #' stopifnot(sum(is.na(res$p.value)) == 0)
 #' csi$column_description()
-#' p <- csi$get_Plotter()$volcano()
+#' p <- csi$get_plotter()$volcano()
 #'
 #' dd <- prolfqua::sim_lfq_data(design = "two_factor", n_proteins = 100, weight_missing = 0.1)
 #' Contrasts <- c("c1" = "TreatmentA - TreatmentB",
@@ -44,8 +44,8 @@ ContrastsMissing <- R6::R6Class(
   "ContrastsMissing",
   inherit = prolfqua::ContrastsInterface,
   public = list(
-    #' @field subject_id subject_id e.g. protein_ID column
-    subject_id = character(),
+    #' @field feature_id feature columns, e.g. protein_Id
+    feature_id = character(),
     #' @field contrasts array with contrasts (see example)
     contrasts = character(),
     #' @field model_name model name
@@ -72,7 +72,7 @@ ContrastsMissing <- R6::R6Class(
       p.adjust = prolfqua::adjust_p_values,
       model_name = "groupAverage"
     ) {
-      self$subject_id <- lfqdata$relevant_hierarchy_keys()
+      self$feature_id <- lfqdata$relevant_hierarchy_keys()
       self$contrasts <- contrasts
       self$model_name <- model_name
       self$lfqdata <- lfqdata
@@ -106,10 +106,10 @@ ContrastsMissing <- R6::R6Class(
             )
           ))
         }
-        mh1 <- MissingHelpersContrasts$new(self$lfqdata$data_long(), config, prob = 0.5, weighted = TRUE)
+        mh1 <- MissingHelpersContrasts$new(self$lfqdata, prob = 0.5, weighted = TRUE)
         result <- mh1$get_contrasts(Contrasts = self$contrasts, confint = self$confint, all = all)
         result <- self$p.adjust(result, column = "p.value", group_by_col = "contrast", newname = "FDR")
-        result <- result |> dplyr::rename(diff = "estimate", sigma = "sd", std.error = "sdT")
+        result <- result |> dplyr::rename(sigma = "sd", std.error = "sdT")
         result <- result |>
           dplyr::mutate(
             std.error.unmoderated = .data$std.error,
@@ -117,8 +117,8 @@ ContrastsMissing <- R6::R6Class(
           )
         # group-mean substitution, not a model fit: every row is a fallback
         result$estimate_type <- "missing_fallback"
-        result <- dplyr::mutate(result, modelName = self$model_name, .before = 1)
-        result <- dplyr::relocate(result, "estimate_type", .after = "modelName")
+        result <- dplyr::mutate(result, model_name = self$model_name, .before = 1)
+        result <- dplyr::relocate(result, "estimate_type", .after = "model_name")
         self$contrast_result <- dplyr::ungroup(result)
       }
       res <- self$contrast_result
@@ -128,10 +128,10 @@ ContrastsMissing <- R6::R6Class(
     #' @description
     #' get ContrastsPlotter
     #' @return Contrast_Plotter
-    get_Plotter = function() {
+    get_plotter = function() {
       prolfqua::ContrastsPlotter$new(
         self$get_contrasts(),
-        subject_id = self$subject_id,
+        feature_id = self$feature_id,
         volcano = list(list(score = "p.value", thresh = 0.1), list(score = "FDR", thresh = 0.1))
       )
     }

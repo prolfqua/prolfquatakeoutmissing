@@ -1,3 +1,8 @@
+# prolfquatakeoutmissing 0.1.2
+
+* Requires prolfqua >= 1.11.0 and follows its naming: `ContrastsMissing` and `lm_missing` results have the columns `estimate`, `model_name` and `avg_abundance` (were `diff`, `modelName`, `avgAbd`); the plot getter is `get_plotter()` (was `get_Plotter()`); `ContrastsMissing` has the field `feature_id` (was `subject_id`).
+* `MissingHelpersContrasts$new(lfqdata, prob, weighted)` takes an `LFQData`, like prolfqua's `MissingHelpers$new()`, instead of a data table and its configuration.
+
 # prolfquatakeoutmissing 0.1.1
 
 * Requires prolfqua >= 1.10.0. `lm_missing` builds its linear model with `prolfqua::build_contrast_analysis(method = "lm")` instead of the strategy and contrast classes prolfqua no longer exports; results are unchanged.

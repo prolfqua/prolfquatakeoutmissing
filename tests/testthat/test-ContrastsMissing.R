@@ -10,7 +10,7 @@ MODELSTR <- "~ group_"
 
 test_that("MissingHelpersContrasts computes imputed contrasts", {
   dd <- prolfqua::sim_lfq_data(n_proteins = 100, weight_missing = 1)
-  mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
+  mh <- MissingHelpersContrasts$new(prolfqua::LFQData$new(dd$data, dd$config), prob = 0.8, weighted = TRUE)
   expect_true(is.numeric(mh$get_lod()))
   expect_true("meanAbundanceImp" %in% colnames(mh$impute_weighted_lod()))
   expect_true("meanAbundanceImp" %in% colnames(mh$impute_lod()))
@@ -24,14 +24,14 @@ test_that("ContrastsMissing", {
 
   res <- csi$get_contrasts()
   expect_s3_class(res, "data.frame")
-  expect_true(all(c("diff", "p.value", "FDR") %in% colnames(res)))
+  expect_true(all(c("estimate", "avg_abundance", "model_name", "p.value", "FDR") %in% colnames(res)))
   expect_equal(res$std.error.unmoderated, res$std.error)
   expect_equal(res$df.unmoderated, res$df)
   expect_equal(sum(is.na(res$p.value)), 0)
   expect_true(all(res$estimate_type == "missing_fallback"))
 
   expect_s3_class(csi$get_contrast_sides(), "data.frame")
-  expect_s3_class(csi$get_Plotter(), "ContrastsPlotter")
+  expect_s3_class(csi$get_plotter(), "ContrastsPlotter")
 })
 
 test_that("ContrastsMissing refuses non-aggregated data", {
@@ -57,8 +57,8 @@ test_that("ContrastsLMMissingFacade initialises and returns correct structure", 
   expect_false(is.null(fa$contrast))
   expect_s3_class(fa$get_contrasts(), "data.frame")
   expect_s3_class(fa$to_wide(), "data.frame")
-  expect_s3_class(fa$get_Plotter(), "ContrastsPlotter")
-  expect_true(all(fa$get_contrasts()$modelName == "lm_missing"))
+  expect_s3_class(fa$get_plotter(), "ContrastsPlotter")
+  expect_true(all(fa$get_contrasts()$model_name == "lm_missing"))
 })
 
 test_that("ContrastsLMMissingFacade names its arguments instead of taking ...", {
@@ -85,8 +85,7 @@ test_that("ContrastsLMMissingFacade requires aggregated data", {
 test_that("lm_missing leaves fewer proteins missing than lm", {
   istar <- prolfqua::sim_lfq_data(level = "peptide", n_proteins = 80, seed = 42)
   lfq_peptide <- prolfqua::LFQData$new(istar$data, istar$config)
-  lfq_peptide <- prolfqua::transform_lfqdata(lfq_peptide, "log2")
-  lfq_protein <- lfq_peptide$get_Aggregator("medpolish", prefix = "protein")$aggregate()
+  lfq_protein <- lfq_peptide$get_aggregator("medpolish", prefix = "protein")$aggregate()
   contrasts2 <- c("A_vs_Ctrl" = "group_A - group_Ctrl", "B_vs_Ctrl" = "group_B - group_Ctrl")
 
   fa_lm <- prolfqua::build_contrast_analysis(lfq_protein, MODELSTR, contrasts2, method = "lm")

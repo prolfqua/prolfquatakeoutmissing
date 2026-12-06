@@ -15,7 +15,8 @@ the LOD: \eqn{(LOD \cdot nrNAs + meanAbundance \cdot nrMeasured) / nrReplicates}
 \examples{
 Contrasts <- c("group.b-a" = "group_A - group_B", "group.a-ctrl" = "group_A - group_Ctrl")
 dd <- prolfqua::sim_lfq_data(n_proteins = 100, weight_missing = 1)
-mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
+lfq <- prolfqua::LFQData$new(dd$data, dd$config)
+mh <- MissingHelpersContrasts$new(lfq, prob = 0.8, weighted = TRUE)
 xx <- mh$get_stats()
 xx <- mh$get_lod()
 xx <- mh$impute_weighted_lod()
@@ -31,7 +32,8 @@ Contrasts <- c("c1" = "TreatmentA - TreatmentB",
                "c3" = "`TreatmentA:BackgroundX` - `TreatmentA:BackgroundZ`",
                "c4" = "`TreatmentB:BackgroundX` - `TreatmentB:BackgroundZ`"
                )
-mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
+lfq <- prolfqua::LFQData$new(dd$data, dd$config)
+mh <- MissingHelpersContrasts$new(lfq, prob = 0.8, weighted = TRUE)
 mh$get_stats()$interaction |> table()
 mh$get_contrast_estimates(Contrasts)
 
@@ -71,14 +73,13 @@ mh$get_contrast_estimates(Contrasts)
   initialize
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{MissingHelpersContrasts$new(data, config, prob = 0.5, weighted = TRUE)}
+    \preformatted{MissingHelpersContrasts$new(lfqdata, prob = 0.5, weighted = TRUE)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{
     \if{html}{\out{<div class="arguments">}}
     \describe{
-      \item{\code{data}}{data}
-      \item{\code{config}}{config}
+      \item{\code{lfqdata}}{\code{\link[prolfqua]{LFQData}} object}
       \item{\code{prob}}{default 0.5, median of groups with one observed value}
       \item{\code{weighted}}{should group average be computed used weighting, default TRUE.}
     }

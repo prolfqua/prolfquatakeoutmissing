@@ -33,7 +33,7 @@ fa <- prolfqua::build_contrast_analysis(lfqdata, "~ group_", contrasts, method =
 \subsection{Public methods}{
   \itemize{
     \item \href{#method-ContrastsLMMissingFacade-initialize}{\code{ContrastsLMMissingFacade$new()}}
-    \item \href{#method-ContrastsLMMissingFacade-get_Plotter}{\code{ContrastsLMMissingFacade$get_Plotter()}}
+    \item \href{#method-ContrastsLMMissingFacade-get_plotter}{\code{ContrastsLMMissingFacade$get_plotter()}}
     \item \href{#method-ContrastsLMMissingFacade-clone}{\code{ContrastsLMMissingFacade$clone()}}
   }
 }
@@ -43,6 +43,7 @@ fa <- prolfqua::build_contrast_analysis(lfqdata, "~ group_", contrasts, method =
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="contrast_summary_table"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-contrast_summary_table'><code>prolfqua::ContrastsInterface$contrast_summary_table()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="extra_artifacts"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-extra_artifacts'><code>prolfqua::ContrastsInterface$extra_artifacts()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="filter_significant"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-filter_significant'><code>prolfqua::ContrastsInterface$filter_significant()</code></a></span></li>
+  <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_Plotter"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_Plotter'><code>prolfqua::ContrastsInterface$get_Plotter()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_contrast_sides"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_contrast_sides'><code>prolfqua::ContrastsInterface$get_contrast_sides()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_ora"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_ora'><code>prolfqua::ContrastsInterface$get_ora()</code></a></span></li>
   <li><span class="pkg-link" data-pkg="prolfqua" data-topic="ContrastsInterface" data-id="get_rank"><a href='../../prolfqua/html/ContrastsInterface.html#method-ContrastsInterface-get_rank'><code>prolfqua::ContrastsInterface$get_rank()</code></a></span></li>
@@ -83,14 +84,14 @@ times the identification confidence, like prolfqua's \code{lm} facade). Pass \co
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ContrastsLMMissingFacade-get_Plotter"></a>}}
-\if{latex}{\out{\hypertarget{method-ContrastsLMMissingFacade-get_Plotter}{}}}
-\subsection{\code{ContrastsLMMissingFacade$get_Plotter()}}{
+\if{html}{\out{<a id="method-ContrastsLMMissingFacade-get_plotter"></a>}}
+\if{latex}{\out{\hypertarget{method-ContrastsLMMissingFacade-get_plotter}{}}}
+\subsection{\code{ContrastsLMMissingFacade$get_plotter()}}{
   get \code{\link[prolfqua]{ContrastsPlotter}} built from the stamped
-facade output (so modelName is the facade key, not the merged leg names)
+facade output (so model_name is the facade key, not the merged leg names)
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ContrastsLMMissingFacade$get_Plotter(fc_threshold = 1, fdr_threshold = 0.1)}
+    \preformatted{ContrastsLMMissingFacade$get_plotter(fc_threshold = 1, fdr_threshold = 0.1)}
     \if{html}{\out{</div>}}
   }
   \subsection{Arguments}{

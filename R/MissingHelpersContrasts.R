@@ -10,7 +10,8 @@
 #' @examples
 #' Contrasts <- c("group.b-a" = "group_A - group_B", "group.a-ctrl" = "group_A - group_Ctrl")
 #' dd <- prolfqua::sim_lfq_data(n_proteins = 100, weight_missing = 1)
-#' mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
+#' lfq <- prolfqua::LFQData$new(dd$data, dd$config)
+#' mh <- MissingHelpersContrasts$new(lfq, prob = 0.8, weighted = TRUE)
 #' xx <- mh$get_stats()
 #' xx <- mh$get_lod()
 #' xx <- mh$impute_weighted_lod()
@@ -26,7 +27,8 @@
 #'                "c3" = "`TreatmentA:BackgroundX` - `TreatmentA:BackgroundZ`",
 #'                "c4" = "`TreatmentB:BackgroundX` - `TreatmentB:BackgroundZ`"
 #'                )
-#' mh <- MissingHelpersContrasts$new(dd$data, dd$config, prob = 0.8, weighted = TRUE)
+#' lfq <- prolfqua::LFQData$new(dd$data, dd$config)
+#' mh <- MissingHelpersContrasts$new(lfq, prob = 0.8, weighted = TRUE)
 #' mh$get_stats()$interaction |> table()
 #' mh$get_contrast_estimates(Contrasts)
 #'
@@ -38,12 +40,11 @@ MissingHelpersContrasts <- R6::R6Class(
     weighted = TRUE,
     #' @description
     #' initialize
-    #' @param data data
-    #' @param config config
+    #' @param lfqdata \code{\link[prolfqua]{LFQData}} object
     #' @param prob default 0.5, median of groups with one observed value
     #' @param weighted should group average be computed used weighting, default TRUE.
-    initialize = function(data, config, prob = 0.5, weighted = TRUE) {
-      super$initialize(data, config, prob = prob)
+    initialize = function(lfqdata, prob = 0.5, weighted = TRUE) {
+      super$initialize(lfqdata, prob = prob)
       self$weighted <- weighted
     },
     #' @description
@@ -112,7 +113,7 @@ MissingHelpersContrasts <- R6::R6Class(
       }
 
       imputed <- contrast_of("meanAbundanceImp")
-      imputed$avgAbd <- (imputed$group_1 + imputed$group_2) / 2
+      imputed$avg_abundance <- (imputed$group_1 + imputed$group_2) / 2
       imputed <- imputed |>
         dplyr::rename(meanAbundanceImp_group_1 = "group_1", meanAbundanceImp_group_2 = "group_2")
       nrs <- contrast_of("is_missing") |>

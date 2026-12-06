@@ -44,14 +44,14 @@ ContrastsLMMissingFacade <- R6::R6Class(
       self$contrast <- prolfqua::merge_contrasts_results(lm_fa$contrast, missing_contrast)$merged
     },
     #' @description get \code{\link[prolfqua]{ContrastsPlotter}} built from the stamped
-    #'   facade output (so modelName is the facade key, not the merged leg names)
+    #'   facade output (so model_name is the facade key, not the merged leg names)
     #' @param fc_threshold fold change threshold
     #' @param fdr_threshold FDR threshold
-    get_Plotter = function(fc_threshold = 1, fdr_threshold = 0.1) {
+    get_plotter = function(fc_threshold = 1, fdr_threshold = 0.1) {
       prolfqua::ContrastsPlotter$new(
         self$get_contrasts(),
-        subject_id = self$contrast$subject_id,
-        fcthresh = fc_threshold,
+        feature_id = self$contrast$feature_id,
+        fc_threshold = fc_threshold,
         volcano = list(
           list(score = "p.value", thresh = fdr_threshold),
           list(score = "FDR", thresh = fdr_threshold)
