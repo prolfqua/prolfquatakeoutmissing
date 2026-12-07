@@ -1,3 +1,7 @@
+# prolfquatakeoutmissing 0.1.4
+
+* Requires prolfqua >= 1.13.0. `lm_missing` takes its `weights` in the method list, `method = list(name = "lm_missing", weights = NULL)`; a parameter it does not take is an error before fitting. Results are unchanged.
+
 # prolfquatakeoutmissing 0.1.3
 
 * Requires prolfqua >= 1.12.0, whose `merge_contrasts_results()` returns the merged table directly; `lm_missing` analyses carry prolfqua's analysis record (`settings()`, `provenance()`).

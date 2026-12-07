@@ -1,7 +1,7 @@
 Package: prolfquatakeoutmissing
 Type: Package
 Title: Group-Mean Imputation Contrasts Taken Out of prolfqua
-Version: 0.1.3
+Version: 0.1.4
 Authors@R:
     person("Witold", "Wolski", , "wew@fgcz.ethz.ch",
         role = c("aut", "cre"),
@@ -16,7 +16,7 @@ BugReports: https://github.com/prolfqua/prolfquatakeoutmissing/issues
 Encoding: UTF-8
 Imports:
     dplyr,
-    prolfqua (>= 1.12.0),
+    prolfqua (>= 1.13.0),
     R6,
     rlang,
     stats,

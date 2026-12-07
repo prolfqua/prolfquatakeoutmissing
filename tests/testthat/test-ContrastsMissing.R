@@ -64,8 +64,14 @@ test_that("ContrastsLMMissingFacade initialises and returns correct structure", 
 test_that("ContrastsLMMissingFacade names its arguments instead of taking ...", {
   expect_false("..." %in% names(formals(ContrastsLMMissingFacade$public_methods$initialize)))
   expect_error(
-    prolfqua::build_contrast_analysis(make_protein_lfqdata(), MODELSTR, CONTRASTS, method = "lm_missing", trend = TRUE),
-    "unused argument"
+    prolfqua::build_contrast_analysis(
+      make_protein_lfqdata(),
+      MODELSTR,
+      CONTRASTS,
+      method = list(name = "lm_missing", trend = TRUE)
+    ),
+    "parameters of method `lm_missing`: `weights`",
+    class = "prolfqua_error_bad_argument"
   )
 })
 

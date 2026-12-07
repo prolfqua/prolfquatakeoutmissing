@@ -38,7 +38,12 @@ ContrastsLMMissingFacade <- R6::R6Class(
       weights = c(lfqdata$nr_children_col(), lfqdata$get_config()$identification_confidence)
     ) {
       private$.setup(lfqdata, contrasts, "lm_missing", modelstr)
-      lm_fa <- prolfqua::build_contrast_analysis(lfqdata, modelstr, contrasts, method = "lm", weights = weights)
+      lm_fa <- prolfqua::build_contrast_analysis(
+        lfqdata,
+        modelstr,
+        contrasts,
+        method = list(name = "lm", weights = weights)
+      )
       self$model <- lm_fa$model
       missing_contrast <- ContrastsMissing$new(lfqdata, contrasts = contrasts)
       self$contrast <- prolfqua::merge_contrasts_results(lm_fa$contrast, missing_contrast)
