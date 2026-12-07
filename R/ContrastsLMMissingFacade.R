@@ -41,7 +41,7 @@ ContrastsLMMissingFacade <- R6::R6Class(
       lm_fa <- prolfqua::build_contrast_analysis(lfqdata, modelstr, contrasts, method = "lm", weights = weights)
       self$model <- lm_fa$model
       missing_contrast <- ContrastsMissing$new(lfqdata, contrasts = contrasts)
-      self$contrast <- prolfqua::merge_contrasts_results(lm_fa$contrast, missing_contrast)$merged
+      self$contrast <- prolfqua::merge_contrasts_results(lm_fa$contrast, missing_contrast)
     },
     #' @description get \code{\link[prolfqua]{ContrastsPlotter}} built from the stamped
     #'   facade output (so model_name is the facade key, not the merged leg names)

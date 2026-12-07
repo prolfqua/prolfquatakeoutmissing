@@ -1,7 +1,7 @@
 make_protein_lfqdata <- function(Nprot = 30, weight_missing = 0.2, seed = 42) {
   istar <- prolfqua::sim_lfq_data(n_proteins = Nprot, weight_missing = weight_missing, seed = seed)
   lfqdata <- prolfqua::LFQData$new(istar$data, istar$config)
-  lfqdata$rename_response("transformedIntensity")
+  lfqdata <- lfqdata$rename_response("transformedIntensity")
   lfqdata
 }
 
@@ -46,8 +46,8 @@ test_that("ContrastsMissing merges with ContrastsLimma", {
   csi <- ContrastsMissing$new(lProt, contrasts = CONTRASTS)
 
   merged <- prolfqua::merge_contrasts_results(contr_limma, csi)
-  expect_true(inherits(merged$merged, "ContrastsTable"))
-  expect_true(nrow(merged$merged$get_contrasts()) > 0)
+  expect_true(inherits(merged, "ContrastsTable"))
+  expect_true(nrow(merged$get_contrasts()) > 0)
 })
 
 test_that("ContrastsLMMissingFacade initialises and returns correct structure", {

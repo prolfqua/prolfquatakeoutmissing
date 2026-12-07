@@ -1,3 +1,7 @@
+# prolfquatakeoutmissing 0.1.3
+
+* Requires prolfqua >= 1.12.0, whose `merge_contrasts_results()` returns the merged table directly; `lm_missing` analyses carry prolfqua's analysis record (`settings()`, `provenance()`).
+
 # prolfquatakeoutmissing 0.1.2
 
 * Requires prolfqua >= 1.11.0 and follows its naming: `ContrastsMissing` and `lm_missing` results have the columns `estimate`, `model_name` and `avg_abundance` (were `diff`, `modelName`, `avgAbd`); the plot getter is `get_plotter()` (was `get_Plotter()`); `ContrastsMissing` has the field `feature_id` (was `subject_id`).
