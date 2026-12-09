@@ -94,8 +94,14 @@ test_that("lm_missing leaves fewer proteins missing than lm", {
   lfq_protein <- lfq_peptide$get_aggregator("medpolish", prefix = "protein")$aggregate()
   contrasts2 <- c("A_vs_Ctrl" = "group_A - group_Ctrl", "B_vs_Ctrl" = "group_B - group_Ctrl")
 
-  fa_lm <- prolfqua::build_contrast_analysis(lfq_protein, MODELSTR, contrasts2, method = "lm")
-  fa_lm_missing <- ContrastsLMMissingFacade$new(lfq_protein, MODELSTR, contrasts2)
+  # the fixture has a protein observed in one group only: lm cannot fit it, the point of this test
+  one_group <- function(expr) {
+    withCallingHandlers(expr, warning = function(w) {
+      if (grepl("factors with 2 or more levels", conditionMessage(w))) invokeRestart("muffleWarning")
+    })
+  }
+  fa_lm <- one_group(prolfqua::build_contrast_analysis(lfq_protein, MODELSTR, contrasts2, method = "lm"))
+  fa_lm_missing <- one_group(ContrastsLMMissingFacade$new(lfq_protein, MODELSTR, contrasts2))
   expect_true(nrow(fa_lm_missing$get_missing()) <= nrow(fa_lm$get_missing()))
 
   n_expected <- dplyr::n_distinct(lfq_protein$data_long()$protein_Id) * length(contrasts2)
